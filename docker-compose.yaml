@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    container_name: BHS-db
+
+    environment:
+      POSTGRES_DB: BHS
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 123
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - BHS_data:/var/lib/postgresql/data
+
+volumes:
+  BHS_data:
